@@ -2,11 +2,11 @@ import { motion } from "framer-motion";
 
 export const HeroSection = () => {
   const floatingItems = [
-    { text: "Search Engine Optimisation", radius: 280, duration: 25, delay: 0 },
-    { text: "Website Development", radius: 350, duration: 35, delay: 5 },
-    { text: "Video Editing", radius: 420, duration: 45, delay: 10 },
-    { text: "Product Design", radius: 310, duration: 30, delay: 15 },
-    { text: "Poster Design", radius: 380, duration: 40, delay: 20 },
+    { text: "Search Engine Optimisation", radius: 250, duration: 15, delay: 0, direction: 1 },
+    { text: "Website Development", radius: 320, duration: 20, delay: 4, direction: -1 },
+    { text: "Video Editing", radius: 400, duration: 25, delay: 8, direction: 1 },
+    { text: "Product Design", radius: 280, duration: 18, delay: 12, direction: -1 },
+    { text: "Poster Design", radius: 350, duration: 22, delay: 16, direction: 1 },
   ];
 
   return (
@@ -20,7 +20,7 @@ export const HeroSection = () => {
           <motion.div
             key={idx}
             animate={{
-              rotate: 360,
+              rotate: item.direction * 360,
             }}
             transition={{
               duration: item.duration,
@@ -36,7 +36,7 @@ export const HeroSection = () => {
           >
             <motion.div
               animate={{
-                rotate: -360,
+                rotate: item.direction * -360,
               }}
               transition={{
                 duration: item.duration,
