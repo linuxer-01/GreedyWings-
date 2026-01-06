@@ -54,123 +54,91 @@ export const ServicesOverviewSection = (): JSX.Element => {
   ];
 
   return (
-    <section className="flex z-[2] w-full relative flex-col items-center gap-[30px] px-0 py-[124px] bg-[#2e2e2e]">
-      <header className="flex flex-col h-[162px] items-start gap-1 px-[142px] py-0 relative self-stretch w-full">
-        <h2 className="relative self-stretch mt-[-1.00px] [background:radial-gradient(50%_50%_at_5%_50%,rgba(245,198,45,1)_0%,rgba(161,108,36,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Poppins',Helvetica] font-medium text-transparent text-[80px] tracking-[-4.00px] leading-[normal]">
+    <section className="flex z-[2] w-full relative flex-col items-center gap-8 md:gap-16 lg:gap-[30px] px-4 md:px-8 lg:px-0 py-16 md:py-24 lg:py-[124px] bg-[#2e2e2e] overflow-hidden">
+      <header className="flex flex-col items-start gap-4 px-4 md:px-12 lg:px-[142px] py-0 relative self-stretch w-full max-w-7xl mx-auto">
+        <h2 className="relative self-stretch [background:radial-gradient(50%_50%_at_5%_50%,rgba(245,198,45,1)_0%,rgba(161,108,36,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [font-family:'Poppins',Helvetica] font-medium text-transparent text-4xl md:text-6xl lg:text-[80px] tracking-tight lg:tracking-[-4.00px] leading-tight">
           Services
         </h2>
 
-        <p className="relative flex-1 self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#b1b2b2] text-[25px] tracking-[-1.75px] leading-[normal]">
+        <p className="relative self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#b1b2b2] text-lg md:text-xl lg:text-[25px] tracking-tight lg:tracking-[-1.75px] leading-relaxed">
           We transform curiosity into clicks, engagement into loyalty, and ideas
           into real growth.
         </p>
       </header>
 
-      {services.map((service, index) => (
-        <article
-          key={service.id}
-          className={`flex items-start ${
-            service.imagePosition === "left"
-              ? "gap-[90px] px-[46px]"
-              : service.id === 2
-                ? "justify-end gap-[39px] px-[82px]"
-                : "justify-center gap-[78px] px-[154px]"
-          } py-0 relative self-stretch w-full flex-[0_0_auto]`}
-        >
-          {service.imagePosition === "left" && (
-            <div className="relative w-[639px] h-[557px]">
-              <img
-                className="absolute top-0 left-[110px] w-[491px] h-[412px] object-cover"
-                alt={service.title}
-                src={service.image}
-              />
-            </div>
-          )}
-
-          <div
+      <div className="flex flex-col gap-16 md:gap-24 lg:gap-[30px] w-full max-w-7xl mx-auto">
+        {services.map((service, index) => (
+          <article
+            key={service.id}
             className={`flex flex-col ${
-              service.imagePosition === "left"
-                ? "items-start gap-[35px] px-0 py-[67px] relative flex-1 grow"
-                : service.id === 2
-                  ? "h-[297px] items-end justify-between pl-[82px] pr-0 py-0 relative flex-1 grow"
-                  : "items-end gap-[31px] pl-[82px] pr-0 py-0 relative flex-1 grow"
-            }`}
+              service.imagePosition === "left" ? "lg:flex-row" : "lg:flex-row-reverse"
+            } items-center lg:items-start gap-8 md:gap-12 lg:gap-[90px] px-4 md:px-12 lg:px-[46px] py-0 relative self-stretch w-full`}
           >
-            <div
-              className={`flex flex-col w-[${
-                service.imagePosition === "left" ? "378px" : "420px"
-              }] ${
-                service.imagePosition === "left" ? "items-start" : "items-end"
-              } relative flex-[0_0_auto]`}
-            >
-              <h3
-                className={`relative self-stretch mt-[-1.00px] ${service.titleGradient} [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [text-fill-color:transparent] [font-family:'Poppins',Helvetica] font-medium text-transparent text-[65px] ${
-                  service.textAlign === "right" ? "text-right" : ""
-                } tracking-[-${
-                  service.imagePosition === "left" ? "6.50px" : "4.55px"
-                }] leading-[normal]`}
-              >
-                {service.title}
-              </h3>
-
-              <p className="relative self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#bfc0c0] text-[31.3px] tracking-[-2.19px] leading-[normal]">
-                {service.subtitle}
-              </p>
+            <div className="relative w-full lg:w-1/2 flex justify-center">
+              <div className="relative w-full max-w-[491px] aspect-[491/412]">
+                <img
+                  className="w-full h-full object-contain"
+                  alt={service.title}
+                  src={service.image}
+                />
+              </div>
             </div>
 
-            {service.id === 2 && (
-              <p className="relative w-[635px] ml-[-27.00px] [font-family:'Poppins',Helvetica] font-normal text-[#9a9b9b] text-xl text-right tracking-[0] leading-[normal]">
-                {service.description}
-              </p>
-            )}
+            <div
+              className={`flex flex-col w-full lg:w-1/2 ${
+                service.imagePosition === "left" ? "lg:items-start" : "lg:items-end"
+              } gap-6 lg:gap-[35px] py-4 lg:py-[67px] relative`}
+            >
+              <div
+                className={`flex flex-col w-full ${
+                  service.imagePosition === "left" ? "items-start" : "items-center lg:items-end"
+                } relative`}
+              >
+                <h3
+                  className={`relative self-stretch ${service.titleGradient} [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [font-family:'Poppins',Helvetica] font-medium text-transparent text-3xl md:text-5xl lg:text-[65px] ${
+                    service.textAlign === "right" ? "text-center lg:text-right" : "text-left"
+                  } tracking-tight lg:tracking-[-6.50px] leading-tight`}
+                >
+                  {service.title}
+                </h3>
 
-            {service.id !== 2 && (
+                <p className={`relative self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#bfc0c0] text-xl md:text-2xl lg:text-[31.3px] ${
+                  service.textAlign === "right" ? "text-center lg:text-right" : "text-left"
+                } tracking-tight lg:tracking-[-2.19px] leading-tight mt-2`}>
+                  {service.subtitle}
+                </p>
+              </div>
+
               <p
                 className={`relative self-stretch [font-family:'Poppins',Helvetica] font-normal ${
                   service.id === 1
                     ? "text-[#c6c7c7]"
                     : service.id === 3
                       ? "text-[#969696]"
-                      : "text-[#375559]"
-                } text-xl ${
-                  service.textAlign === "right" ? "text-right" : ""
-                } tracking-[${service.id === 1 ? "0" : "-1.40px"}] leading-[normal]`}
+                      : service.id === 2 
+                        ? "text-[#9a9b9b]"
+                        : "text-[#375559]"
+                } text-base md:text-lg lg:text-xl ${
+                  service.textAlign === "right" ? "text-center lg:text-right" : "text-left"
+                } leading-relaxed`}
               >
                 {service.description}
               </p>
-            )}
 
-            {service.link && (
-              <a
-                href="#"
-                className="relative self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#dd9b1e] text-xl text-right tracking-[0] leading-[normal] underline"
-              >
-                {service.link}
-              </a>
-            )}
-          </div>
-
-          {service.imagePosition === "right" && (
-            <div
-              className={`relative ${
-                service.id === 2
-                  ? "w-[547px] h-[529.17px]"
-                  : "w-[486px] h-[479.64px]"
-              }`}
-            >
-              {service.id === 4 ? (
-                <div className="w-full h-full bg-[url(/figmaAssets/rectangle-6-1.png)] bg-[100%_100%]" />
-              ) : (
-                <img
-                  className="absolute top-0 left-[70px] w-[382px] h-[377px] object-cover"
-                  alt={service.title}
-                  src={service.image}
-                />
+              {service.link && (
+                <a
+                  href="#"
+                  className={`relative self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#dd9b1e] text-base md:text-lg lg:text-xl ${
+                    service.textAlign === "right" ? "text-center lg:text-right" : "text-left"
+                  } tracking-[0] leading-[normal] underline hover:text-[#f5c62d] transition-colors`}
+                >
+                  {service.link}
+                </a>
               )}
             </div>
-          )}
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </section>
   );
 };
