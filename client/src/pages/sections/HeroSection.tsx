@@ -2,34 +2,55 @@ import { motion } from "framer-motion";
 
 export const HeroSection = () => {
   const floatingItems = [
-    { text: "Search Engine Optimisation", className: "top-[10%] left-[5%] -rotate-6", delay: 0 },
-    { text: "Website Development", className: "top-[5%] right-[20%] rotate-3", delay: 1 },
-    { text: "Video Editing", className: "top-[40%] left-[2%] rotate-2", delay: 0.5 },
-    { text: "Product Design", className: "top-[60%] right-[5%] -rotate-2", delay: 1.5 },
-    { text: "Poster Design", className: "bottom-[15%] left-[25%] rotate-1", delay: 2 },
+    { text: "Search Engine Optimisation", radius: 280, duration: 25, delay: 0 },
+    { text: "Website Development", radius: 350, duration: 35, delay: 5 },
+    { text: "Video Editing", radius: 420, duration: 45, delay: 10 },
+    { text: "Product Design", radius: 310, duration: 30, delay: 15 },
+    { text: "Poster Design", radius: 380, duration: 40, delay: 20 },
   ];
 
   return (
-    <section className="relative w-full min-h-[80vh] flex flex-col items-center justify-center bg-[#1a1a1a] overflow-hidden py-20">
+    <section className="relative w-full min-h-[90vh] flex flex-col items-center justify-center bg-[#1a1a1a] overflow-hidden py-20">
       {/* Background radial gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(238,176,44,0.1),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(238,176,44,0.12),transparent_75%)]" />
 
-      {/* Floating Pills */}
-      <div className="absolute inset-0 max-w-7xl mx-auto pointer-events-none">
+      {/* Orbital Container */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         {floatingItems.map((item, idx) => (
           <motion.div
             key={idx}
-            initial={{ y: 0 }}
-            animate={{ y: [0, -10, 0] }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: item.delay
+            animate={{
+              rotate: 360,
             }}
-            className={`absolute px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-white/80 text-sm md:text-base whitespace-nowrap ${item.className}`}
+            transition={{
+              duration: item.duration,
+              repeat: Infinity,
+              ease: "linear",
+              delay: -item.delay,
+            }}
+            className="absolute flex items-center justify-center"
+            style={{
+              width: item.radius * 2,
+              height: item.radius * 2,
+            }}
           >
-            {item.text}
+            <motion.div
+              animate={{
+                rotate: -360,
+              }}
+              transition={{
+                duration: item.duration,
+                repeat: Infinity,
+                ease: "linear",
+                delay: -item.delay,
+              }}
+              className="absolute right-0 px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-white/80 text-xs md:text-sm whitespace-nowrap shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+              style={{
+                transform: `translateX(50%)`,
+              }}
+            >
+              {item.text}
+            </motion.div>
           </motion.div>
         ))}
       </div>
@@ -39,14 +60,16 @@ export const HeroSection = () => {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
           className="text-[#b1b2b2] text-xl md:text-3xl font-light mb-4"
         >
           Digital marketing Agency
         </motion.p>
         
         <motion.h1
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, ease: "easeOut" }}
           className="text-6xl md:text-9xl font-bold tracking-tight mb-8"
         >
           <span className="bg-[linear-gradient(180deg,#f5c62d_0%,#a16c24_100%)] bg-clip-text text-transparent">
@@ -57,7 +80,7 @@ export const HeroSection = () => {
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
+          transition={{ delay: 0.8, duration: 1 }}
           className="text-white/90 text-xl md:text-3xl font-medium tracking-wide"
         >
           Looks good. Works better. Priced right.
