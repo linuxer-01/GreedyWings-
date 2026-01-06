@@ -1,22 +1,14 @@
 import { motion } from "framer-motion";
 
-const FloatingPill = ({ children, className, delay = 0 }: { children: React.ReactNode, className?: string, delay?: number }) => (
-  <motion.div
-    initial={{ y: 0 }}
-    animate={{ y: [0, -10, 0] }}
-    transition={{
-      duration: 4,
-      repeat: Infinity,
-      ease: "easeInOut",
-      delay
-    }}
-    className={`absolute px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-white/80 text-sm md:text-base whitespace-nowrap ${className}`}
-  >
-    {children}
-  </motion.div>
-);
-
 export const HeroSection = () => {
+  const floatingItems = [
+    { text: "Search Engine Optimisation", className: "top-[10%] left-[5%] -rotate-6", delay: 0 },
+    { text: "Website Development", className: "top-[5%] right-[20%] rotate-3", delay: 1 },
+    { text: "Video Editing", className: "top-[40%] left-[2%] rotate-2", delay: 0.5 },
+    { text: "Product Design", className: "top-[60%] right-[5%] -rotate-2", delay: 1.5 },
+    { text: "Poster Design", className: "bottom-[15%] left-[25%] rotate-1", delay: 2 },
+  ];
+
   return (
     <section className="relative w-full min-h-[80vh] flex flex-col items-center justify-center bg-[#1a1a1a] overflow-hidden py-20">
       {/* Background radial gradient */}
@@ -24,21 +16,22 @@ export const HeroSection = () => {
 
       {/* Floating Pills */}
       <div className="absolute inset-0 max-w-7xl mx-auto pointer-events-none">
-        <FloatingPill className="top-[10%] left-[5%] -rotate-6" delay={0}>
-          Search Engine Optimisation
-        </FloatingPill>
-        <FloatingPill className="top-[5%] right-[20%] rotate-3" delay={1}>
-          Website Development
-        </FloatingPill>
-        <FloatingPill className="top-[40%] left-[2%] rotate-2" delay={0.5}>
-          Video Editing
-        </FloatingPill>
-        <FloatingPill className="top-[60%] right-[5%] -rotate-2" delay={1.5}>
-          Product Design
-        </FloatingPill>
-        <FloatingPill className="bottom-[15%] left-[25%] rotate-1" delay={2}>
-          Poster Design
-        </FloatingPill>
+        {floatingItems.map((item, idx) => (
+          <motion.div
+            key={idx}
+            initial={{ y: 0 }}
+            animate={{ y: [0, -10, 0] }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: item.delay
+            }}
+            className={`absolute px-6 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-white/80 text-sm md:text-base whitespace-nowrap ${item.className}`}
+          >
+            {item.text}
+          </motion.div>
+        ))}
       </div>
 
       {/* Main Content */}
