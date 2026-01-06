@@ -29,21 +29,21 @@ const socialLinks = [
 
 export const FooterSection = (): JSX.Element => {
   return (
-    <footer className="flex flex-col items-start gap-12 md:gap-[73px] px-0 py-[19px] bg-[#2e2e2e] w-full relative">
-      <div className="flex flex-col lg:flex-row items-start gap-12 lg:gap-[219px] pt-12 md:pt-[84px] pb-0 px-6 md:px-[67px] w-full">
+    <footer className="flex flex-col items-start gap-[73px] px-0 py-[19px] bg-[#2e2e2e] w-full relative">
+      <div className="flex items-start gap-[219px] pt-[84px] pb-0 px-[67px] w-full">
         <div className="flex flex-col max-w-[589px] items-start gap-[37px]">
-          <h2 className="mt-[-1.00px] [font-family:'Poppins',Helvetica] font-normal text-white text-3xl md:text-[44.8px] tracking-[-3.14px] leading-[normal]">
+          <h2 className="mt-[-1.00px] [font-family:'Poppins',Helvetica] font-normal text-white text-[44.8px] tracking-[-3.14px] leading-[normal]">
             GreedyWings
           </h2>
 
-          <p className="[font-family:'Poppins',Helvetica] font-light text-[#e7efec] text-base md:text-lg tracking-[-1.26px] leading-[normal]">
+          <p className="h-[76px] [font-family:'Poppins',Helvetica] font-light text-[#e7efec] text-lg tracking-[-1.26px] leading-[normal]">
             We design websites that don&apos;t just look good — they perform.
             From strategy to screens, we turn your brand into a high-converting
             digital experience
           </p>
         </div>
 
-        <nav className="flex flex-wrap items-start gap-12 md:gap-[72px]">
+        <nav className="inline-flex items-start gap-[72px]">
           <div className="inline-flex flex-col items-start gap-[9px]">
             <h3 className="mt-[-1.00px] [font-family:'Poppins',Helvetica] font-light text-white text-[25px] text-center tracking-[-1.75px] leading-[normal]">
               Pages
@@ -100,8 +100,8 @@ export const FooterSection = (): JSX.Element => {
         })}
       </div>
 
-      <div className="flex flex-col items-center gap-6 md:gap-[23px] w-full px-6">
-        <Separator className="w-full max-w-[1259px] h-[1px] md:h-[5px] bg-white/20" />
+      <div className="flex flex-col items-center gap-[23px] w-full">
+        <Separator className="w-[1259px] h-[5px] mt-[-0.50px] bg-white/20" />
 
         <p className="[font-family:'Poppins',Helvetica] font-light text-white text-lg text-center tracking-[-1.26px] leading-[normal]">
           2025 GreedyWings All rights reserved.

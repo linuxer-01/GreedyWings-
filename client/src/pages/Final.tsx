@@ -5,7 +5,7 @@ import { TrustUsInfoSection } from "./sections/TrustUsInfoSection";
 
 export const Final = (): JSX.Element => {
   return (
-    <div className="w-full flex flex-col overflow-x-hidden">
+    <div className="w-full min-w-[1440px] flex flex-col">
       <HeaderSection />
       <TrustUsInfoSection />
       <ServicesOverviewSection />
