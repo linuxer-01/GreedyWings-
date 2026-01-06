@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export const ServicesOverviewSection = (): JSX.Element => {
   const services = [
     {
@@ -10,7 +12,7 @@ export const ServicesOverviewSection = (): JSX.Element => {
       imagePosition: "left",
       link: null,
       titleGradient:
-        "bg-[linear-gradient(90deg,rgba(238,176,44,1)_0%,rgba(136,101,25,1)_100%)]",
+        "bg-[linear-gradient(90deg,#f5c62d_0%,#a16c24_100%)]",
       textAlign: "left",
     },
     {
@@ -22,7 +24,7 @@ export const ServicesOverviewSection = (): JSX.Element => {
       imagePosition: "right",
       link: "Explore our templates.",
       titleGradient:
-        "bg-[linear-gradient(278deg,rgba(238,176,44,1)_0%,rgba(136,101,25,1)_100%)]",
+        "bg-[linear-gradient(278deg,#f5c62d_0%,#a16c24_100%)]",
       textAlign: "right",
     },
     {
@@ -35,7 +37,7 @@ export const ServicesOverviewSection = (): JSX.Element => {
       imagePosition: "left",
       link: null,
       titleGradient:
-        "bg-[linear-gradient(90deg,rgba(238,176,44,1)_0%,rgba(136,101,25,1)_100%)]",
+        "bg-[linear-gradient(90deg,#f5c62d_0%,#a16c24_100%)]",
       textAlign: "left",
     },
     {
@@ -48,46 +50,67 @@ export const ServicesOverviewSection = (): JSX.Element => {
       imagePosition: "right",
       link: "Explore our templates.",
       titleGradient:
-        "bg-[linear-gradient(270deg,rgba(238,176,44,1)_0%,rgba(136,101,25,1)_100%)]",
+        "bg-[linear-gradient(270deg,#f5c62d_0%,#a16c24_100%)]",
       textAlign: "right",
     },
   ];
 
   return (
-    <section className="flex z-[2] w-full relative flex-col items-center gap-8 md:gap-16 lg:gap-[30px] px-4 md:px-8 lg:px-0 py-16 md:py-24 lg:py-[124px] bg-[#2e2e2e] overflow-hidden">
-      <header className="flex flex-col items-start gap-4 px-4 md:px-12 lg:px-[142px] py-0 relative self-stretch w-full max-w-7xl mx-auto">
-        <h2 className="relative self-stretch [background:radial-gradient(50%_50%_at_5%_50%,rgba(245,198,45,1)_0%,rgba(161,108,36,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [font-family:'Poppins',Helvetica] font-medium text-transparent text-4xl md:text-6xl lg:text-[80px] tracking-tight lg:tracking-[-4.00px] leading-tight">
+    <section className="flex z-[2] w-full relative flex-col items-center gap-8 md:gap-16 lg:gap-24 px-4 md:px-8 lg:px-0 py-16 md:py-24 lg:py-32 bg-[#1a1a1a] overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(238,176,44,0.05),transparent_50%)]" />
+      
+      <header className="flex flex-col items-start gap-4 px-4 md:px-12 lg:px-[142px] py-0 relative self-stretch w-full max-w-7xl mx-auto z-10">
+        <motion.h2 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="relative self-stretch [background:radial-gradient(50%_50%_at_5%_50%,rgba(245,198,45,1)_0%,rgba(161,108,36,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [font-family:'Poppins',Helvetica] font-medium text-transparent text-4xl md:text-6xl lg:text-[80px] tracking-tight lg:tracking-[-4.00px] leading-tight"
+        >
           Services
-        </h2>
+        </motion.h2>
 
-        <p className="relative self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#b1b2b2] text-lg md:text-xl lg:text-[25px] tracking-tight lg:tracking-[-1.75px] leading-relaxed">
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="relative self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#b1b2b2] text-lg md:text-xl lg:text-[25px] tracking-tight lg:tracking-[-1.75px] leading-relaxed"
+        >
           We transform curiosity into clicks, engagement into loyalty, and ideas
           into real growth.
-        </p>
+        </motion.p>
       </header>
 
-      <div className="flex flex-col gap-16 md:gap-24 lg:gap-[30px] w-full max-w-7xl mx-auto">
+      <div className="flex flex-col gap-16 md:gap-24 lg:gap-32 w-full max-w-7xl mx-auto z-10">
         {services.map((service, index) => (
-          <article
+          <motion.article
             key={service.id}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
             className={`flex flex-col ${
               service.imagePosition === "left" ? "lg:flex-row" : "lg:flex-row-reverse"
-            } items-center lg:items-start gap-8 md:gap-12 lg:gap-[90px] px-4 md:px-12 lg:px-[46px] py-0 relative self-stretch w-full`}
+            } items-center lg:items-center gap-8 md:gap-12 lg:gap-[90px] px-4 md:px-12 lg:px-[46px] py-0 relative self-stretch w-full`}
           >
-            <div className="relative w-full lg:w-1/2 flex justify-center">
-              <div className="relative w-full max-w-[491px] aspect-[491/412]">
+            <motion.div 
+              whileHover={{ scale: 1.02 }}
+              className="relative w-full lg:w-1/2 flex justify-center"
+            >
+              <div className="relative w-full max-w-[491px] aspect-[491/412] rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/5">
                 <img
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
                   alt={service.title}
                   src={service.image}
                 />
               </div>
-            </div>
+            </motion.div>
 
             <div
               className={`flex flex-col w-full lg:w-1/2 ${
                 service.imagePosition === "left" ? "lg:items-start" : "lg:items-end"
-              } gap-6 lg:gap-[35px] py-4 lg:py-[67px] relative`}
+              } gap-6 relative`}
             >
               <div
                 className={`flex flex-col w-full ${
@@ -97,14 +120,14 @@ export const ServicesOverviewSection = (): JSX.Element => {
                 <h3
                   className={`relative self-stretch ${service.titleGradient} [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [font-family:'Poppins',Helvetica] font-medium text-transparent text-3xl md:text-5xl lg:text-[65px] ${
                     service.textAlign === "right" ? "text-center lg:text-right" : "text-left"
-                  } tracking-tight lg:tracking-[-6.50px] leading-tight`}
+                  } tracking-tight lg:tracking-[-4.55px] leading-tight`}
                 >
                   {service.title}
                 </h3>
 
                 <p className={`relative self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#bfc0c0] text-xl md:text-2xl lg:text-[31.3px] ${
                   service.textAlign === "right" ? "text-center lg:text-right" : "text-left"
-                } tracking-tight lg:tracking-[-2.19px] leading-tight mt-2`}>
+                } tracking-tight lg:tracking-[-2.19px] leading-tight mt-2 opacity-80`}>
                   {service.subtitle}
                 </p>
               </div>
@@ -120,23 +143,24 @@ export const ServicesOverviewSection = (): JSX.Element => {
                         : "text-[#375559]"
                 } text-base md:text-lg lg:text-xl ${
                   service.textAlign === "right" ? "text-center lg:text-right" : "text-left"
-                } leading-relaxed`}
+                } leading-relaxed opacity-90`}
               >
                 {service.description}
               </p>
 
               {service.link && (
-                <a
+                <motion.a
                   href="#"
+                  whileHover={{ x: service.imagePosition === "left" ? 10 : -10 }}
                   className={`relative self-stretch [font-family:'Poppins',Helvetica] font-normal text-[#dd9b1e] text-base md:text-lg lg:text-xl ${
                     service.textAlign === "right" ? "text-center lg:text-right" : "text-left"
-                  } tracking-[0] leading-[normal] underline hover:text-[#f5c62d] transition-colors`}
+                  } tracking-[0] leading-[normal] underline decoration-1 underline-offset-4 hover:text-[#f5c62d] transition-colors`}
                 >
                   {service.link}
-                </a>
+                </motion.a>
               )}
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>
