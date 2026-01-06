@@ -60,16 +60,6 @@ export const ServicesOverviewSection = (): JSX.Element => {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(238,176,44,0.05),transparent_50%)]" />
       
       <header className="flex flex-col items-start gap-4 px-4 md:px-12 lg:px-[142px] py-0 relative self-stretch w-full max-w-7xl mx-auto z-10">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative self-stretch [background:radial-gradient(50%_50%_at_5%_50%,rgba(245,198,45,1)_0%,rgba(161,108,36,1)_100%)] [-webkit-background-clip:text] bg-clip-text [-webkit-text-fill-color:transparent] [font-family:'Poppins',Helvetica] font-medium text-transparent text-4xl md:text-6xl lg:text-[80px] tracking-tight lg:tracking-[-4.00px] leading-tight"
-        >
-          Services
-        </motion.h2>
-
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
