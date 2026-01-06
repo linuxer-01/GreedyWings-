@@ -7,12 +7,12 @@ export const HeaderSection = (): JSX.Element => {
   ];
 
   return (
-    <header className="flex z-[5] w-full items-center justify-between px-[52px] py-[19px] bg-[#2e2e2e]">
-      <div className="w-fit [font-family:'Poppins',Helvetica] font-normal text-[#e7efec] text-[31.8px] tracking-[-2.23px] leading-[normal]">
+    <header className="flex z-[5] w-full items-center justify-between px-6 md:px-[52px] py-[19px] bg-[#2e2e2e]">
+      <div className="w-fit [font-family:'Poppins',Helvetica] font-normal text-[#e7efec] text-2xl md:text-[31.8px] tracking-[-2.23px] leading-[normal]">
         GreedyWings
       </div>
 
-      <nav className="inline-flex items-center gap-16 flex-[0_0_auto]">
+      <nav className="hidden md:inline-flex items-center gap-8 lg:gap-16 flex-[0_0_auto]">
         {navItems.map((item, index) => (
           <button
             key={index}
